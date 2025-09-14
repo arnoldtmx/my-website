@@ -1,0 +1,254 @@
+<!--
+  ARNOLD - Personal Portfolio (Single-file HTML + CSS)
+  - Responsive, RTL (Persian)
+  - Sticky header, Projects cards, Skills bars, Contact form (mailto)
+  - How to deploy: push this file to a GitHub repo named <yourname>.github.io and place it at the root (index.html)
+--><!doctype html>
+
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARNOLD — توسعه‌دهنده وب</title>
+  <meta name="description" content="ARNOLD — توسعه‌دهنده وب | طراحی و برنامه‌نویسی | نمونه‌کارها و تماس">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#2dd4bf; /* teal */
+      --accent-2:#60a5fa; /* blue */
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Vazirmatn', 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg) 0%, #071026 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      padding-bottom:60px;
+    }
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{position:sticky;top:0;backdrop-filter: blur(6px);background:linear-gradient(180deg, rgba(6,9,15,0.6), rgba(6,9,15,0.3));border-bottom:1px solid rgba(255,255,255,0.03);z-index:40}
+    .nav{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#04263b}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px;font-weight:600}
+    nav a:hover{color:var(--accent);background:rgba(255,255,255,0.02)}
+    .hero{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:center;margin-top:28px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:20px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    .intro h1{font-size:28px;margin:0 0 8px 0}
+    .intro p{margin:0;color:var(--muted)}
+    .cta{display:flex;gap:12px;margin-top:16px}
+    .btn{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04263b;font-weight:700;border:none;cursor:pointer;text-decoration:none}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* profile card */
+    .profile{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .avatar{width:120px;height:120px;border-radius:20px;background:url('profile_me.jpg') center/cover;border:4px solid rgba(255,255,255,0.04)}
+    .profile h3{margin:0}
+    .socials{display:flex;gap:8px}
+    .pill{padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:600;color:var(--muted)}
+
+    /* sections */
+    section{margin-top:28px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .section-title h4{margin:0}
+
+    /* skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .skill{display:flex;flex-direction:column;gap:6px}
+    .skill .bar{height:12px;background:rgba(255,255,255,0.03);border-radius:8px;overflow:hidden}
+    .skill .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:50%}/* projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .proj{display:flex;flex-direction:column;gap:10px}
+    .proj img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .proj h5{margin:0}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+    .proj .actions{display:flex;gap:8px;margin-top:8px}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    form input, form textarea{width:100%;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.05);color:inherit}
+    form textarea{min-height:140px;resize:vertical}
+    form label{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+
+    footer{margin-top:36px;text-align:center;color:var(--muted)}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      .projects-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .nav{gap:8px}
+      .brand .title{display:none}
+    }
+  </style></head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <div style="font-weight:700">ARNOLD</div>
+          <div style="font-size:12px;color:var(--muted)">توسعه‌دهنده وب • طراحی رابط</div>
+        </div>
+      </div><nav>
+    <a href="#about">درباره من</a>
+    <a href="#projects">پروژه‌ها</a>
+    <a href="#skills">مهارت‌ها</a>
+    <a href="#contact">تماس</a>
+    <a href="#rezome"> رزومه کاری من</a>
+  
+  </nav>
+</div>
+
+  </header>  <main class="container">
+    <div class="hero">
+      <div class="card intro">
+        <h1>سلام — من محمد (ARNOLD)</h1>
+        <p>توسعه‌دهنده وب و علاقه‌مند به طراحی رابط کاربری. ساختن تجربه‌های ساده، سریع و قابل نگهداری علاقه‌ی من است.</p><div class="cta">
+      <a class="btn" href="#projects">دیدن پروژه‌ها</a>
+      <a class="btn secondary" href="#contact">با من تماس بگیر</a>
+    </div>
+
+    <section id="about" style="margin-top:18px">
+      <div class="section-title">
+        <h4>درباره من</h4>
+        <span class="pill">۳ سال تجربه</span>
+      </div>
+      <p style="color:var(--muted)">من 24سالمه دانشجوی رشته کامپیوتر روی پروژه‌های فرانت‌اند با تمرکز روی React و جاوااسکریپت کار می‌کنم. به طراحی تمیز و کدنویسی قابل تست اهمیت می‌دهم. آماده همکاری پروژه‌ای و هم تیمی هستم.</p>
+    </section>
+
+    <section id="projects">
+      <div class="section-title">
+        <h4>نمونه‌کارها</h4>
+        <span class="pill">3 مورد</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="proj card">
+          <img src="https://images.unsplash.com/photo-1526378724523-47f5f6f6d3a6?q=80&w=1200&auto=format&fit=crop" alt="project screenshot">
+          <div>
+            <h5>پروژه 1 — مدیریت وظایف</h5>
+            <p>یک اپ تک‌صفحه‌ای با React و LocalStorage برای مدیریت کارها.</p>
+            <div class="actions">
+              <a class="btn" href="#">مشاهده</a>
+              <a class="btn secondary" href="#">کد روی گیت‌هاب</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj card">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop" alt="project screenshot">
+          <div>
+            <h5>پروژه 2 — وبلاگ شخصی</h5>
+            <p>وبلاگ استاتیک با Markdown و استایل اختصاصی و سرعت بالا.</p>
+            <div class="actions">
+              <a class="btn" href="#">مشاهده</a>
+              <a class="btn secondary" href="#">کد روی گیت‌هاب</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj card">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="project screenshot"><div>
+            <h5>پروژه 3 — فروشگاه ساده</h5>
+            <p>صفحه محصولات، سبد خرید و پرداخت نمونه با استفاده از Stripe (دمو).</p>
+            <div class="actions">
+              <a class="btn" href="#">مشاهده</a>
+              <a class="btn secondary" href="#">کد روی گیت‌هاب</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+  <aside class="card profile">
+    <div class="avatar" aria-hidden="true"></div>
+    <h3>محمد (ARNOLD)</h3>
+    <div style="color:var(--muted);font-size:14px">توسعه‌دهنده وب — React • JavaScript • HTML/CSS</div>
+    <div class="socials" style="margin-top:6px">
+      <a class="pill" href="mailto:arnold@example.com">ایمیل</a>
+      <a class="pill" href="https://github.com/arnoldtmx" target="_blank" rel="noopener">گیت‌هاب</a>
+      <a class="pill" href="https://instagram.com/arnold" target="_blank" rel="noopener">اینستاگرام</a>
+    </div>
+
+    <div style="width:100%;margin-top:12px;text-align:right">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">مهارت‌ها</div>
+      <div class="skills">
+        <div class="skill"><div style="display:flex;justify-content:space-between"><strong>HTML</strong><span>95%</span></div><div class="bar"><div class="fill" style="width:95%"></div></div></div>
+        <div class="skill"><div style="display:flex;justify-content:space-between"><strong>CSS</strong><span>90%</span></div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+        <div class="skill"><div style="display:flex;justify-content:space-between"><strong>JavaScript</strong><span>85%</span></div><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+        <div class="skill"><div style="display:flex;justify-content:space-between"><strong>React</strong><span>80%</span></div><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+      </div>
+    </div>
+
+  </aside>
+  <aside id="rezome">
+    <h2 class="btn">رزومه کاری من</h2>
+    <iframe src="MyResume.pdf" width="400" height="400"></iframe>
+  </aside>
+</div>
+
+<section id="skills" class="card">
+  <div class="section-title"><h4>مهارت‌ها و ابزارها</h4><span class="pill">توسعه‌دهنده فرانت‌اند</span></div>
+  <p style="color:var(--muted)">HTML / CSS / JavaScript / React / Git / Responsive Design / Basic Node.js</p>
+</section>
+
+<section id="contact" class="card">
+  <div class="section-title"><h4>تماس با من</h4><span class="pill">هر پروژه‌ای خوشحال میشم</span></div>
+
+  <div class="contact-grid">
+    <div>
+      <p style="color:var(--muted)">اگر سوال یا پیشنهادی دارید، فرم روبرو را پر کنید یا مستقیم به ایمیل زیر پیام بدید:</p>
+      <p><strong>ایمیل:</strong> <a href="mailto:arnold@example.com">mohammadtaghi1380@gmail.com.com</a></p>
+
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <a class="btn" href="mailto:mohammadtaghi1380@gmail.com">ارسال ایمیل</a>
+        <a class="btn secondary" href="https://github.com/arnoldtmx" target="_blank">مشاهده گیت‌هاب</a>
+      </div>
+    </div>
+
+    <form action="mailto:arnold@example.com" method="post" enctype="text/plain">
+      <label for="name">نام</label>
+      <input id="name" name="name" placeholder="نام شما" required>
+
+      <label for="email">ایمیل</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+      <label for="message">پیام</label>
+      <textarea id="message" name="message" placeholder="خلاصه پیام شما" required></textarea>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn" type="submit">ارسال</button>
+        <button class="btn secondary" type="reset">پاک کردن</button>
+      </div>
+    </form>
+  </div>
+
+</section>
+
+<footer>
+  <div>© 2025 ARNOLD. همه حقوق محفوظ است.</div>
+</footer>
+
+  </main></body>
+</html>
